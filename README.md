@@ -26,13 +26,13 @@ Task Manager is a web application designed to help users organize and manage the
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/task-manager.git
-   cd task-manager
+   git clone https://github.com/PCTEJA/reactdjango.git
+   cd reactdjango
    ```
 
 2. **Navigate to the frontend directory:**
    ```bash
-   cd frontend
+   cd task-manager-frontend
    ```
 
 3. **Install the dependencies:**
@@ -54,7 +54,7 @@ Task Manager is a web application designed to help users organize and manage the
 
 1. **Navigate to the backend directory:**
    ```bash
-   cd ../backend
+   cd ../taskmanager
    ```
 
 2. **Create a virtual environment:**
