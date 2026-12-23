@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './TaskList.css'
 
+const API_BASE = process.env.REACT_APP_BACKEND_URL || 'http://127.0.0.1:8000';
+
 function TaskList() {
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState('');
@@ -12,7 +14,7 @@ function TaskList() {
   }, []);
 
   const fetchTasks = async () => {
-    const response = await axios.get('http://127.0.0.1:8000/api/tasks/');
+    const response = await axios.get(`${API_BASE}/api/tasks/`);
     setTasks(response.data);
   };
 
@@ -21,13 +23,18 @@ function TaskList() {
       setShowPopup(true);
       return;
     }
-    await axios.post('http://127.0.0.1:8000/api/tasks/', { title: newTask });
+    await axios.post(`${API_BASE}/api/tasks/`, { title: newTask });
     setNewTask('');
     fetchTasks();
   };
 
   const deleteTask = async (taskId) => {
-    await axios.delete(`http://127.0.0.1:8000/api/tasks/${taskId}/`);
+    await axios.delete(`${API_BASE}/api/tasks/${taskId}/`);
+    fetchTasks();
+  };
+
+  const toggleTask = async (task) => {
+    await axios.patch(`${API_BASE}/api/tasks/${task.id}/`, { completed: !task.completed });
     fetchTasks();
   };
 
@@ -47,7 +54,15 @@ function TaskList() {
       <ul>
         {tasks.map(task => (
           <li key={task.id}>
-            {task.title}
+            <input
+              type="checkbox"
+              checked={task.completed}
+              onChange={() => toggleTask(task)}
+              aria-label={`Mark ${task.title} as ${task.completed ? 'not completed' : 'completed'}`}
+            />
+            <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>
+              {task.title}
+            </span>
             <button onClick={() => deleteTask(task.id)}>Delete</button>
           </li>
         ))}
